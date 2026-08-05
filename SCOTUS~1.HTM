@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>U.S. Supreme Court — October Term 2025 Case Report</title>
+<style>
+  :root{
+    --navy:#1a2b4a;
+    --navy-light:#2c4270;
+    --gold:#a9793f;
+    --cream:#faf7f1;
+    --paper:#ffffff;
+    --ink:#22242b;
+    --muted:#5b6072;
+    --border:#e3ddd0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    line-height:1.55;
+  }
+  header{
+    background:var(--navy);
+    color:#f4efe4;
+    padding:32px 24px 20px;
+    text-align:center;
+  }
+  header h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:400;
+    font-size:1.8rem;
+    margin:0 0 6px;
+    letter-spacing:.3px;
+  }
+  header p{
+    margin:4px 0;
+    color:#c9d2e6;
+    font-size:.93rem;
+  }
+  .nav-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .nav-btn{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.25);
+    color:#f4efe4;
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:.82rem;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .nav-btn.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#1a1204;
+    font-weight:600;
+  }
+  .disclaimer{
+    max-width:760px;
+    margin:14px auto 0;
+    font-size:.78rem;
+    color:#9fb0d0;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:10px;
+  }
+  main{
+    max-width:960px;
+    margin:0 auto;
+    padding:32px 20px 80px;
+  }
+  .view{display:none;}
+  .view.active{display:block;}
+  /* --- Home grid --- */
+  #home-view h2{
+    font-family:Georgia,serif;
+    font-weight:400;
+    font-size:1.3rem;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  #home-view > p.lede{
+    color:var(--muted);
+    margin-top:0;
+    margin-bottom:24px;
+    font-size:.95rem;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .cat-card{
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px;
+    text-align:left;
+    cursor:pointer;
+    transition:box-shadow .15s ease, transform .15s ease;
+    font-family:inherit;
+  }
+  .cat-card:hover{
+    box-shadow:0 6px 18px rgba(26,43,74,.12);
+    transform:translateY(-2px);
+    border-color:var(--gold);
+  }
+  .cat-card h3{
+    font-family:Georgia,serif;
+    font-weight:400;
+    color:var(--navy);
+    margin:0 0 8px;
+    font-size:1.05rem;
+  }
+  .cat-card p{
+    margin:0 0 10px;
+    font-size:.86rem;
+    color:var(--muted);
+  }
+  .cat-card .count{
+    display:inline-block;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--gold);
+    font-weight:600;
+  }
+  /* --- Category detail view --- */
+  .back-btn{
+    background:none;
+    border:none;
+    color:var(--navy-light);
+    font-size:.88rem;
+    cursor:pointer;
+    padding:0;
+    margin-bottom:18px;
+    font-weight:600;
+  }
+  .back-btn:hover{text-decoration:underline;}
+  #category-view h2{
+    font-family:Georgia,serif;
+    font-weight:400;
+    color:var(--navy);
+    font-size:1.5rem;
+    margin:0 0 4px;
+  }
+  #category-view .cat-sub{
+    color:var(--muted);
+    font-size:.9rem;
+    margin-bottom:18px;
+  }
+  .dropdown{
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--paper);
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .dropdown-toggle{
+    width:100%;
+    text-align:left;
+    background:#f2ede2;
+    border:none;
+    padding:14px 18px;
+    font-size:.92rem;
+    font-weight:600;
+    color:var(--navy);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:inherit;
+  }
+  .dropdown-toggle:after{
+    content:'▾';
+    transition:transform .15s ease;
+    color:var(--gold);
+  }
+  .dropdown-toggle.open:after{transform:rotate(180deg);}
+  .dropdown-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .2s ease;
+    padding:0 18px;
+    font-size:.92rem;
+    color:var(--ink);
+  }
+  .dropdown-body.open{
+    max-height:600px;
+    padding:16px 18px 18px;
+  }
+  /* --- Case cards --- */
+  .case{
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .case-toggle{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:16px 18px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .case-toggle h4{
+    margin:0 0 4px;
+    font-family:Georgia,serif;
+    font-weight:400;
+    font-size:1.03rem;
+    color:var(--navy);
+  }
+  .case-meta{
+    font-size:.78rem;
+    color:var(--muted);
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .case-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    padding:0 18px;
+  }
+  .case-body.open{
+    max-height:1400px;
+    padding:0 18px 18px;
+  }
+  .case-body h5{
+    font-size:.76rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--gold);
+    margin:14px 0 4px;
+  }
+  .case-body p{
+    margin:0 0 4px;
+    font-size:.91rem;
+  }
+  .case-body a{color:var(--navy-light);}
+  /* --- Appendix --- */
+  #appendix-view h2{
+    font-family:Georgia,serif;
+    font-weight:400;
+    color:var(--navy);
+    font-size:1.5rem;
+    margin:0 0 8px;
+  }
+  #appendix-view > p{
+    color:var(--muted);
+    font-size:.9rem;
+    margin-top:0;
+    margin-bottom:20px;
+  }
+  table.appendix-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    font-size:.87rem;
+  }
+  table.appendix-table th{
+    background:#f2ede2;
+    color:var(--navy);
+    text-align:left;
+    padding:10px 12px;
+    font-size:.74rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  table.appendix-table td{
+    padding:10px 12px;
+    border-top:1px solid var(--border);
+    vertical-align:top;
+  }
+  table.appendix-table td.type-badge span{
+    display:inline-block;
+    background:#f2ede2;
+    color:var(--navy);
+    border-radius:12px;
+    padding:2px 9px;
+    font-size:.72rem;
+  }
+  table.appendix-table a{color:var(--navy-light);}
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.78rem;
+    padding:20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Major U.S. Supreme Court Decisions</h1>
+  <p>October Term 2025 &nbsp;•&nbsp; Decided roughly August 2025 – August 2026</p>
+  <div class="nav-row">
+    <button class="nav-btn active" id="nav-home" onclick="showView('home')">Browse by Category</button>
+    <button class="nav-btn" id="nav-appendix" onclick="showView('appendix')">Appendix: Other Decisions</button>
+  </div>
+  <div class="disclaimer">Prepared as a scholarly overview for general understanding, not legal advice. Facts, holdings, and reasoning for the 57 argued-and-decided merits cases below are drawn from each case's official Syllabus at supremecourt.gov as of August 5, 2026. Consult the linked primary sources for citation-ready quotations.</div>
+</header>
+
+<main>
+  <div id="home-view" class="view active">
+    <h2>Browse the 57 argued merits cases by category</h2>
+    <p class="lede">Every case the Court decided after full briefing and oral argument this term, sorted into 15 categories. Select a category to see what it covers, then expand any case for facts, holding, reasoning, and impact. 12 additional matters — decided without oral argument, or on the emergency docket — are listed separately in the <button class="back-btn" style="display:inline;margin:0;font-size:inherit;" onclick="showView('appendix')">Appendix</button>.</p>
+    <div class="grid" id="cat-grid"></div>
+  </div>
+
+  <div id="category-view" class="view">
+    <button class="back-btn" onclick="showView('home')">&larr; Back to all categories</button>
+    <h2 id="cat-title"></h2>
+    <div class="cat-sub" id="cat-count"></div>
+    <div class="dropdown">
+      <button class="dropdown-toggle" onclick="toggleDropdown(this)">What does this category cover?</button>
+      <div class="dropdown-body" id="cat-blurb"></div>
+    </div>
+    <div id="case-list"></div>
+  </div>
+
+  <div id="appendix-view" class="view">
+    <h2>Appendix: Decisions Without Full Argument</h2>
+    <p>These 12 matters were resolved without the standard briefing-and-oral-argument process that applies to the 57 merits cases above — most are per curiam summary dispositions or grant-vacate-remand (GVR) orders issued shortly after the cert petition was filed; three (marked "Emergency docket") were resolved on the Court's emergency ("shadow") docket, typically as a stay pending further litigation rather than a final ruling. Each links to the official order or opinion.</p>
+    <table class="appendix-table">
+      <thead>
+        <tr><th>Case</th><th>Docket</th><th>Decided</th><th>Type</th><th>Link</th></tr>
+      </thead>
+      <tbody id="appendix-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>Sources: official opinions and orders at supremecourt.gov (Syllabus text for each argued case); cross-checked docket/argument data against SCOTUSblog's OT2025 term page and Stat Pack.</footer>
+
+<script>
+const DATA = [
+  {
+    key:"exec",
+    name:"Executive Power & Separation of Powers",
+    teaser:"How far a president can act without Congress, and who Congress can shield from being fired.",
+    blurb:"Separation-of-powers doctrine polices the line between the branches. Two threads run through this term's cases: the <b>major questions doctrine</b>, which requires clear congressional authorization before the executive can claim sweeping new economic or political power, and the <b>unitary executive theory</b>, which holds that the President must retain the ability to remove officials who exercise executive power.",
+    cases:[
+      {name:"Learning Resources, Inc. v. Trump", citation:"No. 24-1287 (consol. w/ Trump v. V.O.S. Selections, 25-250)", date:"Argued Nov. 5, 2025 — Decided Feb. 20, 2026", vote:"6–3 (Roberts for the majority)",
+        facts:"Toy importers and a coalition of states challenged tariffs the administration imposed by executive order under the International Emergency Economic Powers Act (IEEPA) — both country-specific \"fentanyl\" tariffs on Canada, Mexico, and China, and broader \"reciprocal\" tariffs applied worldwide.",
+        holding:"IEEPA does not authorize the President to impose tariffs. Its grant of power to \"regulate ... importation\" does not extend to laying duties, and Congress alone holds the taxing/tariff power under the Constitution.",
+        reasoning:"Because the President claimed the extraordinary, open-ended power to set tariffs of unlimited amount, duration, and scope, the Court applied the major questions doctrine, requiring a clear statement from Congress that IEEPA's text never provides.",
+        impact:"Invalidates both tariff programs and forces future tariff actions through other statutes or new legislation; reinforces that major questions doctrine applies to trade and emergency powers, not just regulatory agencies.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r12_8nj9.pdf"},
+      {name:"Trump v. Slaughter", citation:"No. 25-332", date:"Argued Dec. 8, 2025 — Decided June 29, 2026", vote:"6–3 (overrules Humphrey's Executor)",
+        facts:"The President removed FTC Commissioner Rebecca Kelly Slaughter without the \"cause\" her governing statute requires.",
+        holding:"For-cause removal protection for FTC commissioners violates Article II and is unconstitutional; Humphrey's Executor v. United States (1935) is overruled.",
+        reasoning:"Any official who exercises substantial executive power must remain removable at the President's will, a principle the majority held the 90-year-old Humphrey's Executor carve-out for multimember independent agencies could not survive.",
+        impact:"Sharply expands presidential control over independent agencies; expected to reach the NLRB, FCC, SEC, and similar multimember bodies in future litigation.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-332_new_geil.pdf"},
+      {name:"Trump v. Cook", citation:"No. 25A312 (companion to Slaughter)", date:"Argued Jan. 21, 2026 — Decided June 29, 2026", vote:"5–4 (Kavanaugh joined the three liberal justices and Roberts)",
+        facts:"The President attempted to remove Federal Reserve Governor Lisa Cook without cause, the same claim of removal power at issue in Slaughter.",
+        holding:"The Federal Reserve's unique structure justifies a narrower removal protection; Cook's attempted removal was unlawful and she remains in office.",
+        reasoning:"The Fed received a narrow exception to the Slaughter rule based on its distinct historical role in monetary policy rather than ordinary executive administration.",
+        impact:"Preserves central-bank independence for now, though the narrow 5–4 margin — with only one conservative justice crossing over — signals the exception could be tested again.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25a312_5468.pdf"}
+    ]
+  },
+  {
+    key:"immig",
+    name:"Immigration & Citizenship",
+    teaser:"Birthright citizenship, asylum standards, TPS, and border processing.",
+    blurb:"This category covers who counts as a citizen or lawful entrant, how much deference courts owe immigration agencies, and how much judicial review applies when the government ends a status or processes a border claim.",
+    cases:[
+      {name:"Trump v. Barbara", citation:"No. 25-365", date:"Argued Apr. 1, 2026 — Decided June 30, 2026", vote:"6–3 (Roberts for the majority)",
+        facts:"Executive Order 14160 directed federal agencies to stop recognizing U.S. citizenship for children born on U.S. soil to parents who are undocumented or only temporarily present.",
+        holding:"The 14th Amendment's Citizenship Clause guarantees citizenship to virtually everyone born on U.S. soil regardless of parents' immigration status; the executive order is unconstitutional.",
+        reasoning:"The majority read \"subject to the jurisdiction thereof\" consistent with United States v. Wong Kim Ark (1898): exceptions are narrow (diplomats, occupying forces) and do not include children of undocumented or temporary residents.",
+        impact:"Reaffirms birthright citizenship nationwide as settled law that cannot be altered by executive order alone.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-365_new_5if6.pdf"},
+      {name:"Mullin v. Doe", citation:"No. 25-1083 (consol. w/ Trump v. Miot, 25-1084)", date:"Argued Apr. 29, 2026 — Decided June 25, 2026", vote:"6–3 (Alito for the majority)",
+        facts:"DHS terminated Temporary Protected Status for Haiti and Syria; affected immigrants argued the terminations were arbitrary and reviewable.",
+        holding:"Congress statutorily stripped courts of authority to review non-constitutional challenges to DHS's TPS termination decisions.",
+        reasoning:"The TPS statute's judicial-review-stripping language bars APA-style review of the Secretary's discretionary determinations.",
+        impact:"Clears the way to end TPS for roughly 350,000 Haitians and 6,000+ Syrians, and insulates future TPS terminations from court challenge.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-1083_f204.pdf"},
+      {name:"Urias-Orellana v. Bondi", citation:"No. 24-777", date:"Argued Dec. 1, 2025 — Decided March 4, 2026", vote:"Unanimous",
+        facts:"A Salvadoran asylum applicant found credible was ruled not to have shown \"persecution\"; circuits split on the standard for reviewing that determination.",
+        holding:"The INA requires the deferential substantial-evidence standard when reviewing the agency's determination of whether undisputed facts rise to the level of persecution.",
+        reasoning:"§1252(b)(4)(B) codifies deferential review covering both fact-finding and application of the legal standard to facts.",
+        impact:"Asylum seekers face a highly deferential standard when challenging \"no persecution\" findings on appeal, resolving a circuit split.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r19_3e04.pdf"},
+      {name:"Blanche, Acting Att'y Gen. v. Lau", citation:"No. 25-429", date:"Argued Apr. 22, 2026 — Decided June 23, 2026", vote:"Not itemized",
+        facts:"A lawful permanent resident facing a pending criminal charge was paroled rather than admitted on reentry; after a guilty plea, the government sought removal, but the Second Circuit required clear-and-convincing evidence of the crime before treating him as an admission applicant.",
+        holding:"The INA does not require border officers to have clear and convincing evidence of a moral-turpitude crime before deeming a returning resident an applicant for admission.",
+        reasoning:"No such evidentiary burden appears in the statute for border officers, as opposed to removal hearings.",
+        impact:"Eases the government's ability to treat returning residents with pending charges as admission applicants subject to inadmissibility grounds.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-429_h3ci.pdf"},
+      {name:"Mullin v. Al Otro Lado", citation:"No. 25-5 (aka Noem v. Al Otro Lado)", date:"Argued Mar. 24, 2026 — Decided June 25, 2026", vote:"Not itemized",
+        facts:"Asylum seekers challenged CBP's border \"metering\" policy limiting daily processing and preventing migrants still in Mexico from being inspected or applying for asylum.",
+        holding:"An alien standing in Mexico does not \"arrive in the United States\" by attempting, and failing, to set foot in this country; arrival requires actually crossing the border.",
+        reasoning:"Ordinary meaning of \"arrives in,\" statutory context, and the presumption against extraterritoriality all tie asylum-inspection rights to physical entry.",
+        impact:"Validates border metering and similar queue-management practices for asylum processing.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-5_86qd.pdf"}
+    ]
+  },
+  {
+    key:"elections",
+    name:"Elections & Voting Rights",
+    teaser:"Redistricting remedies, mail-ballot deadlines, candidate standing, and party campaign spending.",
+    blurb:"Covers the constitutional and statutory rules governing how elections are run and financed — from Voting Rights Act redistricting remedies and state mail-ballot deadlines to candidates' standing to sue and limits on party campaign spending.",
+    cases:[
+      {name:"Louisiana v. Callais", citation:"No. 24-109 (consol. w/ Robinson v. Callais, 24-110)", date:"Argued Oct. 15, 2025 (reargued) — Decided April 29, 2026", vote:"6–3",
+        facts:"Louisiana created a second Black-majority congressional district to comply with an earlier Section 2 vote-dilution finding; a separate group of voters challenged that district as an unconstitutional racial gerrymander.",
+        holding:"The majority-Black district was struck down as an unconstitutional racial gerrymander, and the Court narrowed the circumstances in which Section 2 can require race-based remedial districting.",
+        reasoning:"The majority treated intentional race-conscious districting — even remedial districting — as presumptively suspect, applying strict scrutiny in a way that makes such maps very difficult to defend.",
+        impact:"Substantially weakens Section 2 as a tool for compelling additional majority-minority districts nationwide, already reshaping redistricting litigation ahead of the 2026 midterms.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-109_new_jifl.pdf"},
+      {name:"Bost v. Illinois State Bd. of Elections", citation:"No. 24-568", date:"Argued Oct. 8, 2025 — Decided Jan. 14, 2026", vote:"5–2–2 (fractured)",
+        facts:"Rep. Michael Bost and two elector candidates challenged an Illinois law counting mail ballots received up to two weeks after election day, and lower courts dismissed for lack of standing.",
+        holding:"As a candidate for office, a challenger has standing to challenge the rules that govern the counting of votes in his own election.",
+        reasoning:"Candidates have a concrete interest, distinct from the public's general interest in accurate tallies, in a fair vote-counting process.",
+        impact:"Lowers the standing bar for candidates challenging state ballot-counting and election-administration rules nationwide.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r05_e2q3.pdf"},
+      {name:"Watson v. Republican National Committee", citation:"No. 24-1260", date:"Argued Mar. 23, 2026 — Decided June 29, 2026", vote:"Not itemized",
+        facts:"Mississippi counts absentee ballots postmarked by election day but received up to five days later; the RNC argued federal election-day statutes require receipt by election day.",
+        holding:"Federal election-day statutes do not prevent Mississippi from counting absentee ballots postmarked by election day but received up to five days thereafter.",
+        reasoning:"\"Election\" has always meant the act of voting, not ballot receipt; the federal overseas-voter statute confirms receipt deadlines are governed by state law.",
+        impact:"Upholds Mississippi's ballot-receipt deadline and similar laws in roughly 30 states.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1260_g3cn.pdf"},
+      {name:"National Republican Senatorial Committee v. FEC", citation:"No. 24-621", date:"Argued Dec. 9, 2025 — Decided June 30, 2026", vote:"Not itemized",
+        facts:"Party committees challenged FECA's limits on party spending coordinated with their own candidates, urging the Court to overrule Colorado II (2001), which upheld those limits.",
+        holding:"FECA's political-party coordinated-expenditure limits violate the First Amendment.",
+        reasoning:"Under rigorous \"closely drawn\" scrutiny, the limits are disproportionate given that earmarking rules and modern disclosure requirements already guard against circumvention of contribution limits.",
+        impact:"Frees political parties nationwide to spend unlimited amounts coordinated with their own candidates' campaigns.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-621_h315.pdf"}
+    ]
+  },
+  {
+    key:"civil",
+    name:"Civil Rights & Equal Protection",
+    teaser:"Sex classifications in school sports and the reach of the Equal Protection Clause.",
+    blurb:"Equal protection analysis asks whether a law's classification is adequately justified. This category covers the Court's answer on whether states may separate school sports by sex in a way that excludes transgender athletes, under both Title IX and the 14th Amendment.",
+    cases:[
+      {name:"West Virginia v. B.P.J.", citation:"No. 24-43 (consol. w/ Little v. Hecox, 24-38)", date:"Argued Jan. 13, 2026 — Decided June 30, 2026", vote:"Unanimous on Title IX; divided on the constitutional question",
+        facts:"Transgender female students in West Virginia and Idaho challenged state laws barring transgender girls and women from competing on girls'/women's school sports teams under Title IX and the Equal Protection Clause.",
+        holding:"Unanimously, the laws do not violate Title IX. On the constitutional question, a majority held the sex-based eligibility rules survive equal protection scrutiny.",
+        reasoning:"The majority treated sex-separated athletics as a permissible, substantially related means of ensuring competitive fairness and safety, distinguishing it from other sex-classification contexts.",
+        impact:"Upholds a wave of state laws restricting transgender athletes in K-12 and college sports and forecloses similar federal constitutional and Title IX challenges elsewhere.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-43_2b35.pdf"}
+    ]
+  },
+  {
+    key:"guns",
+    name:"Second Amendment & Firearms",
+    teaser:"Carry rights on private property, and gun possession by regular drug users.",
+    blurb:"Since New York State Rifle & Pistol Ass'n v. Bruen (2022), firearm regulations are evaluated against historical tradition rather than conventional means-end scrutiny: a modern law is unconstitutional unless the government can point to a comparable historical analogue.",
+    cases:[
+      {name:"Wolford v. Lopez", citation:"Second Amendment challenge", date:"Argued Jan. 20, 2026 — Decided June 25, 2026", vote:"6–3",
+        facts:"Hawai'i law set a \"no-carry\" default on private property open to the public, barring carry there absent the owner's express permission; gun owners challenged the default rule.",
+        holding:"Hawai'i's no-carry default rule is unconstitutional.",
+        reasoning:"Applying Bruen's historical-tradition methodology, the majority found no comparable historical analogue for a blanket default prohibition on carrying in publicly accessible private property.",
+        impact:"Narrows states' ability to restrict carry on commercial property via default-permission schemes and sets up the Court's next major Second Amendment case, on semiautomatic-rifle bans, in OT2026.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1046_nmio.pdf"},
+      {name:"United States v. Hemani", citation:"No. 24-1234", date:"Argued Mar. 2, 2026 — Decided June 18, 2026", vote:"Not itemized",
+        facts:"An admitted regular marijuana user was prosecuted under 18 U.S.C. §922(g)(3) for possessing a firearm as an \"unlawful user\" of a controlled substance.",
+        holding:"Prosecution under §922(g)(3)'s unlawful-user provision, applied this way, is inconsistent with the Second Amendment.",
+        reasoning:"The government's analogy to historical \"habitual drunkard\" laws failed because those required actual incapacitation and pre-deprivation process, unlike §922(g)(3)'s automatic, indefinite disarmament of any regular drug user regardless of dangerousness.",
+        impact:"Sharply curtails prosecutions of gun possession by regular drug users absent individualized proof of dangerousness.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1234_new_6k47.pdf"}
+    ]
+  },
+  {
+    key:"crim",
+    name:"Criminal Procedure & Sentencing",
+    teaser:"Searches, jury selection, habeas corpus, and how much discretion courts have over final sentences.",
+    blurb:"The Court's largest single category most terms: how the Fourth, Fifth, and Sixth Amendments constrain police and trial courts, how federal sentencing and restitution statutes operate, and how much room habeas corpus and compassionate-release motions leave to revisit a final conviction or sentence.",
+    cases:[
+      {name:"Bowe v. United States", citation:"No. 24-5438", date:"Argued Oct. 14, 2025 — Decided Jan. 9, 2026", vote:"5–4",
+        facts:"A federal prisoner sought a second/successive §2255 habeas motion after intervening precedent undermined his sentencing predicate; the circuit applied a bar written for state habeas prisoners.",
+        holding:"Section 2244(b)(1)'s \"old claim\" bar does not apply to second-or-successive motions filed under §2255(h) by federal prisoners — it applies only to state prisoners' §2254 applications.",
+        reasoning:"AEDPA consistently distinguishes state prisoners' §2254 \"applications\" from federal prisoners' §2255 \"motions,\" and §2255(h) imports only §2244's certification procedures, not its substantive restrictions.",
+        impact:"Federal prisoners may raise previously presented claims in successive §2255 motions if they meet §2255(h)'s gateway conditions, unlike state prisoners.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r04_n7ip.pdf"},
+      {name:"Case v. Montana", citation:"No. 24-624", date:"Argued Oct. 15, 2025 — Decided Jan. 14, 2026", vote:"Unanimous",
+        facts:"Police entered a home without a warrant after a 911 call reported a suicidal, possibly self-shot man; an officer shot him when he emerged from a closet holding what looked like a gun.",
+        holding:"Brigham City's objective-reasonableness standard for warrantless home entries to render emergency aid applies without further gloss, and was satisfied here.",
+        reasoning:"The emergency-aid exception asks only whether officers had an objectively reasonable basis for believing someone faced serious injury, not a probable-cause standard rooted in criminal investigation.",
+        impact:"Confirms police need only objective reasonableness, not probable cause, to justify warrantless entry during reported medical or mental-health emergencies.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r06_19m1.pdf"},
+      {name:"Barrett v. United States", citation:"No. 24-5774", date:"Argued Oct. 7, 2025 — Decided Jan. 14, 2026", vote:"Not itemized",
+        facts:"A defendant was convicted separately under both §924(c)(1)(A)(i) and §924(j) for the same single act — a confederate's fatal shooting during a robbery.",
+        holding:"Congress did not clearly authorize convictions under both provisions for a single act violating both; one act may spawn only one conviction.",
+        reasoning:"The two provisions define the \"same offense\" under Blockburger, and Congress used no language authorizing cumulative punishment across them.",
+        impact:"Bars prosecutors from stacking convictions under both provisions for the same firearm-death act.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r07_7647.pdf"},
+      {name:"Ellingburg v. United States", citation:"No. 24-482", date:"Argued Oct. 14, 2025 — Decided Jan. 20, 2026", vote:"Unanimous",
+        facts:"A defendant convicted for pre-1996 conduct was sentenced to restitution under a later-enacted statute and challenged this as an Ex Post Facto violation.",
+        holding:"Restitution under the Mandatory Victims Restitution Act is plainly criminal punishment for purposes of the Ex Post Facto Clause.",
+        reasoning:"The Act labels restitution a criminal \"penalty,\" imposes it only on convicted defendants at sentencing, and sits within Title 18's criminal sentencing provisions.",
+        impact:"Defendants sentenced under retroactively applied restitution statutes can now raise viable Ex Post Facto challenges.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r09_4fb4.pdf"},
+      {name:"Villarreal v. Texas", citation:"No. 24-557", date:"Argued Oct. 6, 2025 — Decided Feb. 25, 2026", vote:"7–2",
+        facts:"During an overnight recess mid-testimony, a trial judge barred defense counsel from discussing the defendant's testimony with him, and he was convicted.",
+        holding:"A qualified conferral order prohibiting only discussion of the defendant's testimony during a midtestimony overnight recess does not violate the Constitution.",
+        reasoning:"A defendant has a right to consult counsel on strategy generally, but no right to coach or rehearse still-ongoing testimony.",
+        impact:"Trial judges may issue narrowly tailored overnight \"no-coaching\" orders without violating the Sixth Amendment.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r16_869c.pdf"},
+      {name:"Rico v. United States", citation:"No. 24-1056", date:"Argued Nov. 3, 2025 — Decided March 25, 2026", vote:"8–1",
+        facts:"A defendant absconded from supervised release; the Ninth Circuit held her abscondment tolled the release clock even after the term had otherwise expired.",
+        holding:"The Sentencing Reform Act does not authorize a rule automatically extending a defendant's term of supervised release when the defendant absconds.",
+        reasoning:"The Act specifies fixed terms and only narrow, hearing-conditioned extension mechanisms — nothing authorizes automatic extension for abscondment.",
+        impact:"Post-expiration conduct generally cannot be charged as a new violation absent a warrant or summons issued before the term's statutory expiration.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r23_4g15.pdf"},
+      {name:"Hamm v. Smith", citation:"No. 24-872 (dismissed as improvidently granted)", date:"Argued Dec. 10, 2025 — Decided May 21, 2026", vote:"Per curiam, with concurrence and dissent",
+        facts:"An Alabama death-row inmate presented five IQ scores clustering around the intellectual-disability threshold as evidence barring execution under Atkins v. Virginia; the state sought review of how courts must weigh multiple IQ scores.",
+        holding:"The Court dismissed the writ as improvidently granted, declining to resolve the merits.",
+        reasoning:"A concurrence explained the evidentiary record was too case-specific to resolve how courts should weigh multiple IQ scores in general.",
+        impact:"Leaves unresolved how lower courts must weigh multiple, inconsistent IQ scores in capital intellectual-disability determinations; the inmate's relief from execution stands via the lower court's ruling.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-872_ec8f.pdf"},
+      {name:"Pitchford v. Cain", citation:"No. 24-7351", date:"Argued Mar. 31, 2026 — Decided May 28, 2026", vote:"5–4",
+        facts:"In a Mississippi capital trial, a prosecutor struck four of five Black prospective jurors; the trial court found the reasons race-neutral but never let defense counsel argue pretext before cutting off argument.",
+        holding:"The state supreme court unreasonably applied Batson precedent and unreasonably found the defendant waived his opportunity to rebut the prosecutor's race-neutral reasons.",
+        reasoning:"The trial court twice cut off defense counsel's attempt to reopen the Batson issue while assuring counsel the objection was preserved, making the waiver finding unreasonable even under AEDPA deference.",
+        impact:"Reinforces that trial courts must complete all three Batson steps, and that state waiver findings inconsistent with the record can be overturned even under AEDPA — a rare federal habeas win in a capital case.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-7351_jiel.pdf"},
+      {name:"Fernandez v. United States", citation:"No. 24-556", date:"Argued Nov. 12, 2025 — Decided May 28, 2026", vote:"Not itemized",
+        facts:"After losing a habeas challenge to his conviction, a prisoner filed a \"compassionate release\" motion arguing actual innocence was an \"extraordinary and compelling reason\" for release.",
+        holding:"A prisoner collaterally attacking the validity of his conviction must proceed through §2255, not the compassionate-release statute; conviction validity is not an \"extraordinary and compelling reason\" for release.",
+        reasoning:"Claims close to the core of habeas corpus must go through §2255's specific procedural framework; allowing compassionate release to serve as a backdoor would let prisoners evade Congress's chosen constraints.",
+        impact:"Forecloses compassionate-release motions as an alternative avenue for attacking a conviction's underlying validity.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-556_8m58.pdf"},
+      {name:"Rutherford v. United States", citation:"No. 24-820 (consol. w/ Carter v. United States, 24-860)", date:"Argued Nov. 12, 2025 — Decided May 28, 2026", vote:"6–3",
+        facts:"Defendants sentenced under the old §924(c) \"stacking\" regime sought sentence reductions after the First Step Act eliminated stacking for future defendants — a change Congress made non-retroactive.",
+        holding:"When Congress declines to make a sentencing amendment retroactive, the resulting disparity cannot serve as an \"extraordinary and compelling\" reason for a sentence reduction.",
+        reasoning:"Nonretroactive amendments are the ordinary default, not \"extraordinary\"; treating the disparity as \"compelling\" would undermine Congress's deliberate choice to withhold relief from already-sentenced defendants.",
+        impact:"Forecloses a common compassionate-release strategy for federal prisoners serving lengthy stacked §924(c) sentences imposed before the First Step Act.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-820_97be.pdf"},
+      {name:"Abouammo v. United States", citation:"No. 25-5146", date:"Argued Mar. 30, 2026 — Decided June 11, 2026", vote:"Not itemized",
+        facts:"A former Twitter employee took money from a Saudi official for confidential data on dissidents, then fabricated an invoice during an FBI interview; he was indicted in the district where the investigation was based, not where he created the false document.",
+        holding:"A defendant charged with document falsification under 18 U.S.C. §1519 must be tried in the district where the falsification occurred, not the district where the investigation was located.",
+        reasoning:"Section 1519's only prohibited act is falsifying a document, so venue follows the place of falsification, not the investigation.",
+        impact:"Narrows prosecutorial venue options in obstruction and falsification cases nationwide.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-5146_new_kifl.pdf"},
+      {name:"Hunter v. United States", citation:"No. 24-1063", date:"Argued Mar. 3, 2026 — Decided June 18, 2026", vote:"Not itemized",
+        facts:"A defendant pleaded guilty and waived his appeal rights, then sought to appeal a supervised-release condition after the sentencing judge told him he had \"a right to appeal.\"",
+        holding:"An agreement not to appeal a sentence is unenforceable when it would result in a miscarriage of justice — an egregious error that would bring the judicial system into disrepute.",
+        reasoning:"Courts' role in approving and enforcing waivers requires a narrow safety valve for extreme sentencing errors, even though the waiver here remained knowing and voluntary.",
+        impact:"Establishes a uniform, narrow \"miscarriage of justice\" exception to appeal waivers nationwide.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1063new_l5gm.pdf"},
+      {name:"Chatrie v. United States", citation:"No. 25-112", date:"Argued Apr. 27, 2026 — Decided June 29, 2026", vote:"Not itemized",
+        facts:"Investigating a bank robbery, police obtained a geofence warrant compelling Google to disclose location data for phones near the crime scene, identifying the defendant.",
+        holding:"Police conducted a Fourth Amendment search when they acquired location data from Google because an individual has a reasonable expectation of privacy in cell-phone location information.",
+        reasoning:"Extending Carpenter v. United States, Google Location History is even more precise and revealing than cell-site data and isn't \"voluntarily shared\" given smartphones' centrality to modern life.",
+        impact:"Extends strong Fourth Amendment protection to geofence warrants nationwide, though the specific warrant's validity was remanded for further review.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-112_0am4.pdf"}
+    ]
+  },
+  {
+    key:"first",
+    name:"First Amendment",
+    teaser:"Professional-speech regulation, protest-related lawsuits, and donor privacy.",
+    blurb:"Covers free speech, expressive association, and the scrutiny that applies when a law regulates speech within a licensed profession or compels disclosure of a nonprofit's supporters.",
+    cases:[
+      {name:"Chiles v. Salazar", citation:"No. 24-539", date:"Argued Oct. 7, 2025 — Decided March 31, 2026", vote:"8–1",
+        facts:"A Colorado counselor challenged the state's \"conversion therapy\" ban as applied to talk therapy, since it allows affirming a client's gender or orientation shift but bars speech encouraging the opposite; lower courts applied rational-basis review.",
+        holding:"Colorado's law regulates speech based on viewpoint, and the lower courts erred by failing to apply sufficiently rigorous First Amendment scrutiny.",
+        reasoning:"The law permits one viewpoint on gender and orientation while forbidding the opposite, constituting viewpoint discrimination that triggers strict scrutiny.",
+        impact:"Subjects state conversion-therapy bans, as applied to talk therapy, to strict scrutiny, strengthening challenges to similar laws in 20+ states.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r24_4315.pdf"},
+      {name:"Olivier v. City of Brandon", citation:"No. 24-993", date:"Argued Dec. 3, 2025 — Decided March 20, 2026", vote:"Unanimous",
+        facts:"A street preacher convicted and fined under a city ordinance confining protests to a designated area sued seeking only prospective relief, not reversal of his conviction or damages.",
+        holding:"A suit seeking purely prospective relief can proceed notwithstanding a prior conviction; Heck v. Humphrey does not bar it.",
+        reasoning:"Heck's bar applies only to suits collaterally attacking a past conviction; a forward-looking suit seeking freedom from future enforcement falls outside Heck's habeas-protective concerns.",
+        impact:"Lets individuals with prior convictions under a law they view as unconstitutional still bring forward-looking suits to enjoin future enforcement.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r20_h315.pdf"},
+      {name:"First Choice Women's Resource Centers v. Davenport", citation:"No. 24-781", date:"Argued Dec. 2, 2025 — Decided April 29, 2026", vote:"Not itemized",
+        facts:"A state attorney general issued a sweeping subpoena to a pro-life pregnancy-counseling nonprofit demanding donor names as part of a reproductive-rights investigation; the nonprofit sought to challenge the subpoena in federal court before complying.",
+        holding:"The nonprofit established a present injury to its First Amendment associational rights sufficient for Article III standing.",
+        reasoning:"Compelled disclosure of a nonprofit's donor list creates a concrete, imminent chilling injury to associational rights, independent of whether compliance has yet occurred.",
+        impact:"Makes it easier for advocacy and nonprofit organizations to bring pre-enforcement First Amendment challenges to government subpoenas targeting their donors.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-781_pok0.pdf"}
+    ]
+  },
+  {
+    key:"torts",
+    name:"Torts & Preemption",
+    teaser:"When federal law displaces state tort and failure-to-warn claims — and when it doesn't.",
+    blurb:"Addresses when federal law — a statute, a government contract, or an agency's regulatory approval — displaces state tort law, determining whether injured plaintiffs can sue under ordinary state negligence and failure-to-warn theories.",
+    cases:[
+      {name:"Postal Service v. Konan", citation:"No. 24-351", date:"Argued Oct. 8, 2025 — Decided Feb. 24, 2026", vote:"5–4",
+        facts:"A plaintiff sued the U.S. under state tort law alleging postal employees intentionally withheld her mail; the government invoked the FTCA's \"postal exception.\"",
+        holding:"The United States retains sovereign immunity for claims arising out of the intentional nondelivery of mail.",
+        reasoning:"The ordinary meanings of \"miscarriage\" and \"loss\" in the postal exception encompass intentional misconduct, and the statute's \"negligent\" qualifier modifies only \"transmission.\"",
+        impact:"Sharply limits FTCA suits against USPS for intentional mail theft or withholding by employees.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r13_m64n.pdf"},
+      {name:"Hain Celestial Group, Inc. v. Palmquist", citation:"No. 24-724", date:"Argued Nov. 4, 2025 — Decided Feb. 24, 2026", vote:"Unanimous",
+        facts:"Plaintiffs sued two companies in state court over baby-food injuries; the removing defendant won federal judgment after the non-diverse co-defendant was erroneously dismissed as improperly joined, a ruling later reversed.",
+        holding:"An erroneous, interlocutory dismissal of a non-diverse co-defendant does not cure a jurisdictional defect at removal.",
+        reasoning:"Under Caterpillar v. Lewis, a jurisdictional defect is cured only by proper, final resolution before judgment.",
+        impact:"Defendants cannot preserve a favorable federal judgment obtained via erroneous dismissal of a non-diverse co-defendant if that dismissal is later reversed; the case returns to state court.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r14_1a72.pdf"},
+      {name:"Galette v. New Jersey Transit Corp.", citation:"No. 24-1021 (consol. w/ NJ Transit v. Colt, 24-1113)", date:"Argued Jan. 14, 2026 — Decided March 4, 2026", vote:"Not itemized",
+        facts:"NJ Transit was sued for negligence in separate suits in two other states, which split on whether it was an \"arm of the state\" entitled to sovereign immunity there.",
+        holding:"NJ Transit Corporation is not an arm of New Jersey and thus is not entitled to share in New Jersey's interstate sovereign immunity.",
+        reasoning:"Arm-of-the-state status turns on whether the entity is legally separate and responsible for its own judgments; NJ Transit's corporate form makes it legally distinct from the state.",
+        impact:"State transit authorities and similarly structured public corporations cannot claim sovereign immunity in other states' tort suits.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r18_d18f.pdf"},
+      {name:"Hencely v. Fluor Corp.", citation:"No. 24-924", date:"Argued Nov. 3, 2025 — Decided April 22, 2026", vote:"Not itemized",
+        facts:"A contractor's local hire carried out a suicide bombing at a U.S. base under the \"Afghan First\" program; an injured soldier sued the contractor under state tort law, and the circuit held wartime preemption barred the suit.",
+        holding:"State-law tort claims are not preempted where the federal government neither ordered nor authorized the contractor's challenged conduct.",
+        reasoning:"Preemption doctrines for government contractors displace state tort law only when the government actually directed the specific conduct at issue.",
+        impact:"Narrows blanket preemption defenses for military and government contractors, preserving tort liability when contractors act outside their authorized scope even in combat zones.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/608us1r27_bq7c.pdf"},
+      {name:"Montgomery v. Caribe Transport II, LLC", citation:"No. 24-1238", date:"Argued Mar. 4, 2026 — Decided May 14, 2026", vote:"Not itemized",
+        facts:"A trucker injured in a collision sued a transportation broker for negligently hiring a motor carrier with a poor safety record; lower courts held the claim preempted by federal trucking-deregulation law.",
+        holding:"A negligent-hiring claim against a broker is not preempted because states retain authority to regulate safety \"with respect to motor vehicles.\"",
+        reasoning:"Common-law negligent-hiring duties concern motor-vehicle safety, bringing the claim within the statute's safety exception to preemption.",
+        impact:"Preserves state tort liability for freight brokers who negligently hire unsafe motor carriers.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1238_1b7d.pdf"},
+      {name:"Monsanto Co. v. Durnell", citation:"No. 24-1068", date:"Argued Apr. 27, 2026 — Decided June 25, 2026", vote:"Not itemized",
+        facts:"A longtime Roundup user developed cancer and won a state failure-to-warn verdict, despite EPA's approval of the product's label without a cancer warning.",
+        holding:"Federal pesticide law expressly preempts the failure-to-warn claim because it would require adding a cancer warning EPA has not approved.",
+        reasoning:"Federal law bars state labeling requirements \"different from\" EPA-approved ones, and a state verdict demanding an unapproved warning directly conflicts with EPA's determination.",
+        impact:"Shields EPA-regulated pesticide makers from state failure-to-warn suits nationwide, sharply narrowing pesticide tort litigation.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-1068_n7ip.pdf"},
+      {name:"Cisco Systems, Inc. v. Doe I", citation:"No. 24-856", date:"Argued Apr. 28, 2026 — Decided June 23, 2026", vote:"Not itemized",
+        facts:"Foreign dissidents alleged a U.S. technology company built surveillance technology enabling their persecution abroad, and sued for aiding-and-abetting international-law violations.",
+        holding:"Courts may not create new causes of action for aiding-and-abetting liability under the relevant statutes.",
+        reasoning:"Judicial creation of such causes of action risks foreign-policy harm and usurps Congress's authority over offenses against the law of nations.",
+        impact:"Effectively closes off this category of suits against U.S. corporations for enabling foreign human-rights abuses.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-856_kjfm.pdf"}
+    ]
+  },
+  {
+    key:"business",
+    name:"Business, IP & Bankruptcy Law",
+    teaser:"Patent inducement, copyright liability, judgment finality, and shareholder rights.",
+    blurb:"Covers disputes over corporate governance, intellectual property, and insolvency — including patent inducement, secondary copyright liability, judgment finality, and shareholder litigation rights.",
+    cases:[
+      {name:"Coney Island Auto Parts Unlimited, Inc. v. Burton", citation:"No. 24-808", date:"Argued Nov. 4, 2025 — Decided Jan. 20, 2026", vote:"8–1",
+        facts:"A bankruptcy trustee obtained a default judgment via allegedly defective service; years later, after a bank-account seizure, the defendant moved to vacate the judgment as void, but courts found the motion untimely.",
+        holding:"The reasonable-time limit for post-judgment motions applies to a motion alleging that a judgment is void.",
+        reasoning:"The rule's plain text requires all such motions, including voidness challenges, to be made within a reasonable time.",
+        impact:"Parties cannot assume they may attack a \"void\" judgment at any time — they must act within a reasonable time of learning of it.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r08_f2q3.pdf"},
+      {name:"Cox Communications, Inc. v. Sony Music Entertainment", citation:"No. 24-171", date:"Argued Dec. 1, 2025 — Decided March 25, 2026", vote:"7–2",
+        facts:"A record label sued an ISP for contributory copyright infringement over subscribers repeatedly flagged for piracy despite the ISP's graduated-warning system; a jury awarded $1 billion.",
+        holding:"A service provider is contributorily liable for a user's infringement only if it intended the service be used for infringement.",
+        reasoning:"Contributory liability requires inducement or a service lacking substantial noninfringing uses — mere knowledge of misuse is insufficient.",
+        impact:"Significantly narrows ISPs' and other neutral providers' secondary copyright liability exposure.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r22_k4lo.pdf"},
+      {name:"Hikma Pharmaceuticals USA v. Amarin Pharma", citation:"No. 24-889", date:"Argued Apr. 29, 2026 — Decided June 4, 2026", vote:"Not itemized",
+        facts:"A generic drugmaker marketed a \"skinny label\" version covering only an unpatented use, but the brand manufacturer sued for induced patent infringement based on statements in the generic's label and marketing.",
+        holding:"The brand manufacturer failed to state a claim for active inducement; the question is whether the defendant plausibly and actively encouraged infringing use, not merely whether doctors could read the statements that way.",
+        reasoning:"Induced infringement requires affirmative, purposeful encouragement, and the challenged statements had an obvious alternative explanation in required label uniformity and standard industry terminology.",
+        impact:"Raises the pleading bar for brand manufacturers suing generic competitors over skinny-label carve-outs.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-889_5i36.pdf"},
+      {name:"FS Credit Opportunities Corp. v. Saba Capital Master Fund", citation:"No. 24-345", date:"Argued 2025 Term — Decided June 11, 2026", vote:"Not itemized",
+        facts:"An activist investor sued closed-end fund managers, seeking rescission of bylaws limiting large shareholders' voting rights as violating the Investment Company Act's equal-voting mandate.",
+        holding:"The Investment Company Act does not impliedly empower private parties to sue for rescission of contracts that allegedly violate the Act.",
+        reasoning:"The relevant provision directs courts' remedial authority rather than conferring individual rights, and the Act's comprehensive SEC-enforcement scheme cuts against an implied private right of action.",
+        impact:"Forecloses a major litigation tool activist investors used to challenge fund governance directly, leaving enforcement chiefly to the SEC.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-345_i42k.pdf"},
+      {name:"Keathley v. Buddy Ayers Construction, Inc.", citation:"No. 25-6", date:"Argued Mar. 24, 2026 — Decided June 11, 2026", vote:"Not itemized",
+        facts:"A debtor mid-bankruptcy was injured in an accident and sued the at-fault party's employer without promptly disclosing the claim to the bankruptcy court; the defendant sought summary judgment via judicial estoppel.",
+        holding:"Courts must assess the totality of the circumstances to determine whether a bankruptcy nondisclosure was inadvertent, rejecting a rigid two-factor test.",
+        reasoning:"Judicial estoppel is an equitable doctrine that eschews mechanical rules and demands case-by-case assessment.",
+        impact:"Gives debtors a fairer, more fact-sensitive path to pursue late-disclosed claims without automatic forfeiture.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-6_d1o2.pdf"}
+    ]
+  },
+  {
+    key:"civpro",
+    name:"Civil Procedure, Arbitration & Class Actions",
+    teaser:"Removal deadlines, arbitration jurisdiction, appellate timing, and the limits of federal review.",
+    blurb:"Covers the procedural rules that decide where and how a case gets heard — from removal to federal court and arbitration agreements to appellate jurisdiction and the limits of federal review over state-court judgments.",
+    cases:[
+      {name:"Berk v. Choy", citation:"No. 24-440", date:"Argued Oct. 6, 2025 — Decided Jan. 20, 2026", vote:"Not itemized",
+        facts:"A state law required malpractice plaintiffs to file an \"affidavit of merit\"; a plaintiff sued in federal court under that state's law without filing one.",
+        holding:"The state's affidavit-of-merit law does not apply in federal court.",
+        reasoning:"Federal pleading rules already govern what a plaintiff must show at pleading, so those valid procedural rules displace the conflicting state requirement.",
+        impact:"Federal courts hearing state malpractice claims cannot enforce state affidavit-of-merit or similar pre-suit certification burdens beyond ordinary federal pleading rules.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us1r10_5hek.pdf"},
+      {name:"GEO Group, Inc. v. Menocal", citation:"No. 24-758", date:"Argued Nov. 10, 2025 — Decided Feb. 25, 2026", vote:"8–1 (in result)",
+        facts:"A private ICE detention operator was sued in a class action over detainee work policies and sought immediate appeal after losing a government-contractor defense at the pretrial stage.",
+        holding:"Because that defense provides a potential merits defense rather than an immunity from suit, a pretrial order denying it is not immediately appealable.",
+        reasoning:"The collateral-order doctrine permits immediate appeal only for true immunities from suit, not ordinary liability defenses reviewable after final judgment.",
+        impact:"Government contractors denied this defense must litigate to final judgment before appealing.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/607us2r15_bqmc.pdf"},
+      {name:"Chevron USA Inc. v. Plaquemines Parish", citation:"No. 24-813", date:"Argued Jan. 12, 2026 — Decided April 17, 2026", vote:"Not itemized",
+        facts:"Louisiana parishes sued an oil company in state court over WWII-era production practices; the company removed to federal court, citing its wartime contract refining crude oil for the military.",
+        holding:"The company plausibly alleged a close, non-tenuous relationship between its challenged conduct and its federal wartime refining duties, satisfying the federal officer removal statute.",
+        reasoning:"The statute's \"relating to\" language sweeps broadly and doesn't require the federal duty to have specifically directed the challenged conduct.",
+        impact:"Broadens federal officer removal for wartime and other government contractors facing state suits touching on federally connected activities.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/608us1r25_2q24.pdf"},
+      {name:"Enbridge Energy, LP v. Nessel", citation:"No. 24-783", date:"Argued Feb. 24, 2026 — Decided April 22, 2026", vote:"Not itemized",
+        facts:"A state sued a pipeline company in state court; the company litigated there for over two years before removing to federal court 887 days after service, arguing equitable tolling excused the missed 30-day deadline.",
+        holding:"Because the removal statute's text, structure, and context are inconsistent with equitable tolling, the late removal was untimely.",
+        reasoning:"The statute's detailed structure of specific, limited exceptions already reflects equitable considerations, and Congress wanted removal questions resolved quickly.",
+        impact:"Confirms defendants who miss the strict 30-day removal deadline cannot rely on equitable tolling.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/608us1r28_i4dk.pdf"},
+      {name:"Jules v. Andre Balazs Properties", citation:"No. 25-83", date:"Argued Mar. 30, 2026 — Decided May 14, 2026", vote:"Not itemized",
+        facts:"A federal court stayed employment claims pending arbitration; after the arbitrator ruled, the same court confirmed the award, and the employee argued the court lacked jurisdiction absent an independent federal question.",
+        holding:"A federal court that previously stayed claims under the FAA has jurisdiction to confirm or vacate the resulting arbitral award.",
+        reasoning:"A court with a pre-existing case retains its original jurisdiction through the stay and into later confirmation motions, unlike a freestanding confirm/vacate filing.",
+        impact:"Clarifies that a stricter jurisdictional rule for standalone confirm/vacate filings doesn't apply to arbitration disputes arising within an already-pending federal lawsuit.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-83_3e04.pdf"},
+      {name:"Flowers Foods, Inc. v. Brock", citation:"No. 24-935", date:"Argued Mar. 25, 2026 — Decided May 28, 2026", vote:"Not itemized",
+        facts:"A local bakery-goods distribution franchisee who never left his state sued for wage violations; the company moved to compel arbitration, but the franchisee invoked the FAA's exemption for workers engaged in interstate commerce.",
+        holding:"A worker who transports goods on an intrastate leg of an interstate journey can qualify for the exemption without crossing state lines himself.",
+        reasoning:"Historical usage of \"interstate commerce\" encompasses intrastate legs of a continuous interstate shipment.",
+        impact:"Expands the class of transportation workers exempt from mandatory FAA arbitration to include purely local drivers within a larger interstate supply chain.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-935_k53m.pdf"},
+      {name:"T. M. v. University of Maryland Medical System Corp.", citation:"No. 25-197", date:"Argued Apr. 20, 2026 — Decided June 18, 2026", vote:"Not itemized",
+        facts:"After settling related state litigation via a consent order, a plaintiff sued in federal court ten days later to challenge that order's constitutionality while a stayed state appeal remained pending.",
+        holding:"Federal district courts lack jurisdiction over suits by state-court losers seeking review of prior state judgments, regardless of whether a state appeal remains pending.",
+        reasoning:"Only the U.S. Supreme Court has appellate jurisdiction over state judgments; allowing suits merely because a state appeal is pending would let district courts exercise the same forbidden appellate review.",
+        impact:"Closes a strategy litigants used to race to federal court to attack unfavorable state orders while state appeals remained open.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-197_new_4g15.pdf"}
+    ]
+  },
+  {
+    key:"admin",
+    name:"Administrative & Regulatory Law",
+    teaser:"How much process is due when an agency investigates or fines a regulated party.",
+    blurb:"Covers how much process is due when a federal agency investigates or penalizes a regulated party, and what powers Congress has actually given agencies like the FCC and SEC.",
+    cases:[
+      {name:"FCC v. AT&T", citation:"No. 25-406 (consol. w/ Verizon Communications v. FCC, 25-567)", date:"Argued Apr. 21, 2026 — Decided June 4, 2026", vote:"Not unanimous (Thomas dissented)",
+        facts:"The FCC assessed multimillion-dollar forfeiture penalties against two carriers over customer-location-data mishandling without a jury trial, and the carriers argued this violated their Seventh Amendment rights.",
+        holding:"Because FCC forfeiture orders do not definitively resolve the parties' legal obligations, it does not violate the Seventh Amendment for the Commission to issue them without a jury.",
+        reasoning:"A carrier that refuses to pay forces the FCC to sue in federal court, where the matter is tried de novo with a jury available, distinguishing this scheme from unconstitutional in-house final adjudication.",
+        impact:"Preserves agencies' ability to assess civil penalties administratively so long as the affected party retains a real right to a jury trial before the penalty becomes final.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-406_nmip.pdf"},
+      {name:"Sripetch v. SEC", citation:"No. 25-466", date:"Argued Apr. 20, 2026 — Decided June 4, 2026", vote:"Not itemized",
+        facts:"After consenting to judgment in an SEC fraud enforcement action, a defendant contested the SEC's disgorgement request, arguing the SEC lacked evidence his scheme caused any actual investor losses.",
+        holding:"A showing of pecuniary loss to investors is not required before the SEC may obtain a disgorgement award.",
+        reasoning:"A later-enacted statute expressly authorizes SEC disgorgement in enforcement proceedings without imposing a loss-causation requirement.",
+        impact:"Strengthens the SEC's disgorgement enforcement tool by confirming it need not prove quantifiable investor losses to claw back ill-gotten gains.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-466_5i26.pdf"}
+    ]
+  },
+  {
+    key:"labor",
+    name:"Labor, Employment & Benefits",
+    teaser:"How pension funds calculate what a withdrawing employer owes.",
+    blurb:"Covers workplace and retirement-plan disputes, including how multiemployer pension funds calculate withdrawal liability under ERISA.",
+    cases:[
+      {name:"M & K Employee Solutions v. Trustees of IAM Nat'l Pension Fund", citation:"No. 23-1209", date:"Argued Jan. 20, 2026 — Decided May 21, 2026", vote:"Not itemized",
+        facts:"Employers who withdrew from an underfunded multiemployer pension plan challenged their withdrawal-liability assessments after the plan's actuary adopted a lower discount rate weeks after the ERISA-mandated measurement date, sharply increasing liability.",
+        holding:"ERISA's withdrawal-liability provisions do not require the actuarial assumptions underlying that calculation to be selected on or before the measurement date.",
+        reasoning:"The statute's \"as of\" language fixes only hard factual data as of the measurement date; actuarial assumptions are predictive tools requiring only that they be reasonable, with no textual deadline.",
+        impact:"Gives pension plans latitude to adopt updated, potentially much higher, actuarial assumptions after an employer withdraws, increasing employers' liability exposure.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/23-1209_i3kn.pdf"}
+    ]
+  },
+  {
+    key:"prisoner",
+    name:"Prisoner Rights & Religious Liberty",
+    teaser:"Who can be sued, and for what, when a prisoner's religious rights are violated.",
+    blurb:"Covers the free exercise of religion behind bars and the scope of personal liability for officials who violate a prisoner's rights under federal religious-liberty statutes.",
+    cases:[
+      {name:"Landor v. Louisiana Dept. of Corrections and Public Safety", citation:"No. 23-1197", date:"Argued Nov. 10, 2025 — Decided June 23, 2026", vote:"Not itemized",
+        facts:"A Rastafarian inmate alleged prison officers forcibly shaved his head despite knowing his religious objections, and sued the officers personally for damages under a federal religious-liberty statute.",
+        holding:"Individuals cannot be held personally liable under a Spending Clause statute like RLUIPA absent their own voluntary, knowing consent to such suits.",
+        reasoning:"Only entities that accept Spending Clause funding conditions can be bound by them; employees aren't personally liable simply because their employer accepted federal funds.",
+        impact:"Forecloses personal-capacity damages suits against individual prison officials under this statute nationwide.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/23-1197_new2_k5fm.pdf"}
+    ]
+  },
+  {
+    key:"property",
+    name:"Property Rights & Takings Clause",
+    teaser:"What \"just compensation\" means after a tax foreclosure sale.",
+    blurb:"Covers when the government's taking of property — including through tax foreclosure — requires \"just compensation,\" and how that compensation is measured.",
+    cases:[
+      {name:"Pung v. Isabella County", citation:"No. 25-95", date:"Argued Feb. 25, 2026 — Decided June 23, 2026", vote:"Not itemized",
+        facts:"A county foreclosed on a home over a roughly $2,241 tax debt and sold it for far more than the debt but less than its assessed value; the owner claimed a taking for receiving only the statutory surplus, not fair market value.",
+        holding:"The proper just-compensation baseline after a fairly conducted tax sale is the auction price, not fair market value.",
+        reasoning:"Centuries of tax-sale practice measured compensation by actual sale proceeds, and a fair-market-value rule would make tax sales impractical as a debt-collection tool.",
+        impact:"Limits \"home equity theft\" takings claims nationwide following property-tax foreclosures.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/25-95_dc8e.pdf"}
+    ]
+  },
+  {
+    key:"intl",
+    name:"International & Foreign Relations Law",
+    teaser:"Suing over property confiscated by foreign governments.",
+    blurb:"Covers U.S. litigation touching foreign governments and foreign-confiscated property, including claims under the Cuban Liberty and Democratic Solidarity (Helms-Burton) Act and foreign sovereign immunity.",
+    cases:[
+      {name:"Havana Docks Corp. v. Royal Caribbean Cruises", citation:"No. 24-983", date:"Argued Feb. 23, 2026 — Decided May 21, 2026", vote:"Not itemized",
+        facts:"A U.S. company whose Havana port concession was confiscated by Cuba's government in 1960 sued cruise lines under the Helms-Burton Act for docking ships at the confiscated property.",
+        holding:"The cruise lines' use of the docks was sufficient to establish trafficking in property confiscated by the Cuban government; the plaintiff need not show trafficking in its own particular property interest specifically.",
+        reasoning:"Liability attaches to trafficking in the confiscated property itself, not specifically in the plaintiff's expired usufructuary interest in it.",
+        impact:"Lowers the pleading and proof bar for Cuba-claims litigants suing companies that do business with confiscated Cuban properties.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-983_c07d.pdf"},
+      {name:"Exxon Mobil Corp. v. Corporación Cimex, S.A.", citation:"No. 24-699", date:"Argued Feb. 23, 2026 — Decided June 23, 2026", vote:"Not itemized",
+        facts:"After Cuba confiscated an oil company's refineries, the company sued Cuban state-owned enterprises profiting from the seized property under the Helms-Burton Act; the defendants claimed foreign sovereign immunity.",
+        holding:"The Helms-Burton Act itself abrogates the sovereign immunity of Cuban government agencies and instrumentalities; plaintiffs need not separately satisfy a Foreign Sovereign Immunities Act exception.",
+        reasoning:"The Act's cause of action expressly runs against foreign state agencies, and requiring a separate immunity exception would gut the Act's remedy.",
+        impact:"Opens the door for U.S. nationals to sue Cuban state enterprises for trafficking in confiscated property.",
+        link:"https://www.supremecourt.gov/opinions/25pdf/24-699_f204.pdf"}
+    ]
+  }
+];
+
+const APPENDIX = [
+  {name:"Pitts v. Mississippi", citation:"No. 24-1159", date:"Nov. 24, 2025", type:"Per curiam (summary reversal)", link:"https://www.supremecourt.gov/opinions/25pdf/607us1r01_kjfm.pdf"},
+  {name:"Clark v. Sweeney", citation:"No. 25-52", date:"Nov. 24, 2025", type:"Per curiam (summary reversal)", link:"https://www.supremecourt.gov/opinions/25pdf/607us1r02_5426.pdf"},
+  {name:"Doe v. Dynamic Physical Therapy, LLC", citation:"No. 25-180", date:"Dec. 8, 2025", type:"Per curiam (9-0, reversed)", link:"https://www.supremecourt.gov/opinions/25pdf/607us1r03_1o23.pdf"},
+  {name:"Klein v. Martin", citation:"No. 25-51", date:"Jan. 26, 2026", type:"Per curiam (GVR)", link:"https://www.supremecourt.gov/opinions/25pdf/607us1r11_7l48.pdf"},
+  {name:"Mirabelli v. Bonta", citation:"No. 25A810", date:"March 2, 2026", type:"Emergency docket (stay vacated)", link:"https://www.supremecourt.gov/opinions/25pdf/607us2r17_bqmc.pdf"},
+  {name:"Zorn v. Linton", citation:"No. 25-297", date:"March 23, 2026", type:"Per curiam (summary reversal, qualified immunity)", link:"https://www.supremecourt.gov/opinions/25pdf/607us2r21_2bo2.pdf"},
+  {name:"District of Columbia v. R.W.", citation:"No. 25-248", date:"April 20, 2026", type:"Per curiam (summary reversal)", link:"https://www.supremecourt.gov/opinions/25pdf/608us1r26_ppl4.pdf"},
+  {name:"Louisiana v. FDA (Danco Laboratories v. Louisiana / GenBioPro v. Louisiana)", citation:"Nos. 25A1207 / 25A1208", date:"May 14, 2026 (administrative stay May 4, 2026)", type:"Emergency docket (mifepristone access stay)", link:"https://www.supremecourt.gov/opinions/25pdf/25a1207_21p3.pdf"},
+  {name:"Margolin v. NAIJ", citation:"No. 25-767", date:"May 26, 2026", type:"Per curiam (GVR)", link:"https://www.supremecourt.gov/opinions/25pdf/25-767_7758.pdf"},
+  {name:"Whitton v. Dixon", citation:"No. 25-580", date:"June 1, 2026", type:"Per curiam (GVR)", link:"https://www.supremecourt.gov/opinions/25pdf/25-580_08m1.pdf"},
+  {name:"Allen v. Milligan (2026 emergency application)", citation:"No. 25A1314", date:"June 2, 2026", type:"Emergency docket (stay granted)", link:"https://www.supremecourt.gov/opinions/25pdf/25a1314_7m58.pdf"},
+  {name:"McCarthy v. Hernandez", citation:"No. 25-748", date:"June 22, 2026", type:"Per curiam (GVR)", link:"https://www.supremecourt.gov/opinions/25pdf/25-748_4g1o.pdf"}
+];
+
+// ---- Rendering ----
+const grid = document.getElementById('cat-grid');
+let totalCases = 0;
+DATA.forEach(cat => {
+  totalCases += cat.cases.length;
+  const card = document.createElement('button');
+  card.className = 'cat-card';
+  card.onclick = () => showCategory(cat.key);
+  card.innerHTML = `<h3>${cat.name}</h3><p>${cat.teaser}</p><span class="count">${cat.cases.length} case${cat.cases.length>1?'s':''}</span>`;
+  grid.appendChild(card);
+});
+
+const appendixBody = document.getElementById('appendix-body');
+APPENDIX.forEach(a => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${a.name}</td><td>${a.citation}</td><td>${a.date}</td><td class="type-badge"><span>${a.type}</span></td><td><a href="${a.link}" target="_blank" rel="noopener">Opinion</a></td>`;
+  appendixBody.appendChild(tr);
+});
+
+function showView(view){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('nav-home').classList.toggle('active', view==='home');
+  document.getElementById('nav-appendix').classList.toggle('active', view==='appendix');
+  if(view==='home'){
+    document.getElementById('home-view').classList.add('active');
+  } else if(view==='appendix'){
+    document.getElementById('appendix-view').classList.add('active');
+  } else if(view==='category'){
+    document.getElementById('category-view').classList.add('active');
+  }
+}
+
+function showCategory(key){
+  const cat = DATA.find(c => c.key === key);
+  showView('category');
+  document.getElementById('nav-home').classList.add('active');
+  document.getElementById('cat-title').textContent = cat.name;
+  document.getElementById('cat-count').textContent = `${cat.cases.length} case${cat.cases.length>1?'s':''} in this category`;
+  const blurb = document.getElementById('cat-blurb');
+  blurb.innerHTML = `<p>${cat.blurb}</p>`;
+  blurb.classList.remove('open');
+  document.querySelector('.dropdown-toggle').classList.remove('open');
+
+  const list = document.getElementById('case-list');
+  list.innerHTML = '';
+  cat.cases.forEach((c) => {
+    const div = document.createElement('div');
+    div.className = 'case';
+    div.innerHTML = `
+      <button class="case-toggle" onclick="toggleCase(this)">
+        <h4>${c.name}</h4>
+        <div class="case-meta"><span>${c.citation}</span><span>${c.date}</span><span>${c.vote}</span></div>
+      </button>
+      <div class="case-body">
+        <h5>Facts</h5><p>${c.facts}</p>
+        <h5>Holding</h5><p>${c.holding}</p>
+        <h5>Reasoning</h5><p>${c.reasoning}</p>
+        <h5>Impact &amp; Application</h5><p>${c.impact}</p>
+        <h5>Source</h5><p><a href="${c.link}" target="_blank" rel="noopener">${c.link}</a></p>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+function toggleDropdown(btn){
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+function toggleCase(btn){
+  const body = btn.nextElementSibling;
+  const wasOpen = body.classList.contains('open');
+  document.querySelectorAll('.case-body.open').forEach(b => b.classList.remove('open'));
+  if(!wasOpen) body.classList.add('open');
+}
+</script>
+
+</body>
+</html>
